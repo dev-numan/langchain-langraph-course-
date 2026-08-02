@@ -1,0 +1,43 @@
+{
+  "name": "lca-lc-foundations-js",
+  "version": "0.1.0",
+  "description": "LangChain foundations course – JavaScript/Node.js track",
+  "type": "module",
+  "scripts": {
+    "lesson:1.1-prompting": "node lessons/module-1/1.1_prompting.mjs",
+    "lesson:1.1-models": "node lessons/module-1/1.1_foundational_models.mjs",
+    "lesson:1.2-tools": "node lessons/module-1/1.2_tools.mjs",
+    "lesson:1.2-web-search": "node lessons/module-1/1.2_web_search.mjs",
+    "lesson:1.3-memory": "node lessons/module-1/1.3_memory.mjs",
+    "lesson:1.4-multimodal": "node lessons/module-1/1.4_multimodal_messages.mjs",
+    "lesson:1.5-personal-chef": "node lessons/module-1/1.5_personal_chef.mjs",
+    "lesson:2.1-mcp": "node lessons/module-2/2.1_mcp.mjs",
+    "lesson:2.1-travel-agent": "node lessons/module-2/2.1_travel_agent.mjs",
+    "lesson:2.2-state": "node lessons/module-2/2.2_state.mjs",
+    "lesson:2.2-runtime-context": "node lessons/module-2/2.2_runtime_context.mjs",
+    "lesson:2.3-multi-agent": "node lessons/module-2/2.3_multi_agent.mjs",
+    "lesson:2.4-wedding-planners": "node lessons/module-2/2.4_wedding_planners.mjs",
+    "lesson:3.2-managing-messages": "node lessons/module-3/3.2_managing_messages.mjs",
+    "lesson:3.3-hitl": "node lessons/module-3/3.3_hitl.mjs",
+    "lesson:3.4-dynamic-prompts": "node lessons/module-3/3.4_dynamic_prompts.mjs",
+    "lesson:3.4-dynamic-models": "node lessons/module-3/3.4_dynamic_models.mjs",
+    "lesson:3.4-dynamic-tools": "node lessons/module-3/3.4_dynamic_tools.mjs",
+    "lesson:3.5-email-agent": "node lessons/module-3/3.5_email_agent.mjs",
+    "lesson:3.6-email-feedback": "node lessons/module-3/3.6_email_draft_feedback.mjs",
+    "lesson:3.7-persistent-memory": "node lessons/module-3/3.7_persistent_memory.mjs",
+    "example:router-template": "node examples/multi_agent_router.template.mjs",
+    "example:two-sub-agents": "node examples/create_two_sub_agents.template.mjs",
+    "mcp-server": "node mcp/2.1_mcp_server.mjs"
+  },
+  "dependencies": {
+    "@langchain/langgraph-checkpoint-sqlite": "^1.0.3",
+    "@langchain/mcp-adapters": "latest",
+    "@langchain/openai": "latest",
+    "@modelcontextprotocol/sdk": "latest",
+    "@tavily/core": "latest",
+    "better-sqlite3": "^12.11.1",
+    "dotenv": "latest",
+    "langchain": "latest",
+    "zod": "latest"
+  }
+}

@@ -1,0 +1,49 @@
+flowchart TD
+    subgraph EmailDraftFlow["Email Draft Flowchart"]
+
+        subgraph Ingress["Ingress"]
+            PS["Pub/Sub new email"]
+            CH["Chat message"]
+            BTN["User clicks Draft Email button"]
+        end
+
+        subgraph MainAgent["Main agent"]
+            MA["Evaluate source + rules / intent"]
+        end
+
+        subgraph SubAgents["Sub-agents"]
+            DR["Draft Reply agent"]
+            CB["Chatbot agent"]
+        end
+
+        subgraph Tools["Tools"]
+            PS_TOOL["property_search"]
+            CS_TOOL["calendar_search"]
+            INJ["inject_reply — pub/sub → Gmail thread"]
+        end
+
+        STOP["Stop"]
+        DRAFT_API["POST /draft-email"]
+
+        subgraph UI[" "]
+            GMAIL["Email thread in Gmail/UI"]
+        end
+
+        PS --> MA
+        CH --> MA
+
+        MA -->|"pub/sub + rules match"| DR
+        MA -->|"pub/sub + no match"| STOP
+        MA -->|"chat"| CB
+
+        BTN --> DRAFT_API
+        DRAFT_API --> GMAIL
+
+        DR --> PS_TOOL
+        DR --> CS_TOOL
+        DR --> INJ
+        INJ --> GMAIL
+
+        CB --> PS_TOOL
+        CB --> CS_TOOL
+    end
